@@ -1,0 +1,11 @@
+.hero-copy .eyebrow,
+.chapter-copy .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+
+.hero-copy h1,
+.hero-copy h2,
+.chapter-copy h2 {
+  letter-spacing: 0;
+}

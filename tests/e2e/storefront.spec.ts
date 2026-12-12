@@ -1,0 +1,174 @@
+import {expect,test} from '@playwright/test';
+
+const localizedHeadings=[
+  ['en','From soil to gold.','One flower. Three crimson threads.','Three expressions. One origin.'],
+  ['tr','Topraktan altına.','Bir çiçek. Üç kızıl tel.','Üç sunum. Tek köken.'],
+  ['de','Von der Erde zum Gold.','Eine Blüte. Drei karmesinrote Fäden.','Drei Ausführungen. Ein Ursprung.'],
+  ['fr','De la terre à l’or.','Une fleur. Trois filaments cramoisis.','Trois présentations. Une origine.'],
+  ['it','Dalla terra all’oro.','Un fiore. Tre fili cremisi.','Tre proposte. Un’origine.'],
+] as const;
+
+for(const [locale,heading,originTitle,collectionTitle] of localizedHeadings){
+  test(`${locale} home route renders its localized heading`,async({page})=>{
+    await page.goto(`/${locale}`);
+    await expect(page.getByRole('heading',{level:1,name:heading})).toBeVisible();
+    await expect(page.getByRole('heading',{level:2,name:collectionTitle})).toBeVisible();
+    await expect(page.getByRole('heading',{level:2,name:originTitle})).toBeVisible();
+  });
+}
+
+test('hero presents product-story highlights with accessible navigation',async({page})=>{
+  await page.goto('/en');
+  await expect(page.getByRole('navigation',{name:'Main navigation'})).toBeVisible();
+  await expect(page.locator('.hero-facts .hero-fact')).toHaveCount(3);
+  await expect(page.locator('.hero-facts').getByText('Three crimson stigmas',{exact:true})).toBeVisible();
+});
+
+test('explore journey moves focus and viewport to the first story chapter',async({page})=>{
+  await page.goto('/en');
+  await page.getByRole('link',{name:/Explore the journey/}).click();
+  await expect(page).toHaveURL(/#journey$/);
+  await expect(page.locator('#journey')).toBeFocused();
+  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(500);
+});
+
+test('keyboard users can skip to the main content',async({page})=>{
+  await page.goto('/en');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/en#main$/);
+});
+
+test('mobile home remains readable without horizontal overflow',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/en');
+  await expect(page.getByRole('heading',{level:1})).toBeVisible();
+  const widths=await page.evaluate(()=>({
+    viewport:document.documentElement.clientWidth,
+    content:document.documentElement.scrollWidth,
+  }));
+  expect(widths.content).toBeLessThanOrEqual(widths.viewport);
+});
+
+test('mobile hero facts and navigation stay clear of hero copy',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/en');
+  const layout=await page.evaluate(()=>{
+    const header=document.querySelector('.header-inner')?.getBoundingClientRect();
+    const facts=document.querySelector('.hero-facts')?.getBoundingClientRect();
+    const copy=document.querySelector('.hero-copy .eyebrow')?.getBoundingClientRect();
+    return {
+      viewport:document.documentElement.clientWidth,
+      pageWidth:document.documentElement.scrollWidth,
+      headerWidth:header?.width??0,
+      factsBottom:facts?.bottom??0,
+      copyTop:copy?.top??0,
+    };
+  });
+  expect(layout.pageWidth).toBeLessThanOrEqual(layout.viewport);
+  expect(layout.headerWidth).toBeGreaterThan(layout.viewport-40);
+  expect(layout.factsBottom).toBeLessThanOrEqual(layout.copyTop);
+});
+
+test('hero action groups keep links separated on mobile',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/en');
+  const labelSize=await page.locator('.hero.finale .eyebrow').evaluate(element=>getComputedStyle(element).fontSize);
+  const titleTracking=await page.locator('.hero.finale h2').evaluate(element=>getComputedStyle(element).letterSpacing);
+  expect(labelSize).toBe('12px');
+  expect(['normal','0px']).toContain(titleTracking);
+  const groups=await page.locator('.hero-actions').evaluateAll(elements=>
+    elements.map(group=>[...group.children].map(element=>{
+      const rect=element.getBoundingClientRect();
+      return {top:rect.top,bottom:rect.bottom};
+    })),
+  );
+  expect(groups).toHaveLength(2);
+  for(const boxes of groups){
+    expect(boxes).toHaveLength(2);
+    expect(boxes[1].top).toBeGreaterThanOrEqual(boxes[0].bottom);
+  }
+});
+
+test('reduced motion keeps the story available without autoplay',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/en');
+  await expect(page.getByRole('heading',{level:1})).toBeVisible();
+  const isPaused=await page.locator('.hero video').evaluate(element=>
+    element instanceof HTMLVideoElement?element.paused:true,
+  );
+  expect(isPaused).toBe(true);
+});
+
+test('missing scene videos leave the poster visible',async({page})=>{
+  await page.route('**/videos/*.mp4',route=>route.fulfill({status:404,body:''}));
+  await page.goto('/en');
+  await expect(page.locator('.hero:not(.finale) .poster')).toBeVisible();
+  await expect(page.locator('.finale .poster')).toHaveAttribute('src',/physical-reference\.webp/);
+  await expect(page.getByRole('heading',{level:1})).toBeVisible();
+});
+
+test('cart contents persist across navigation and reload',async({page})=>{
+  await page.goto('/en/shop');
+  await page.getByRole('button',{name:/Add to bag/}).first().click();
+  await page.goto('/en/cart');
+  await expect(page.getByRole('link',{name:'The Signature'})).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('link',{name:'The Signature'})).toBeVisible();
+});
+
+test('adding an item opens the bag drawer and announces success',async({page})=>{
+  await page.goto('/en/shop');
+  await page.getByRole('button',{name:/Add to bag/}).first().click();
+  await expect(page.getByRole('complementary',{name:'Bag'})).toHaveClass(/is-open/);
+  await expect(page.getByRole('status')).toContainText('Added to bag');
+  await expect(page.getByRole('link',{name:'Checkout'})).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.bag-drawer')).not.toHaveClass(/is-open/);
+  await expect(page.locator('.bag-drawer')).toHaveAttribute('aria-hidden','true');
+});
+
+test('open bag locks the page while its item list scrolls independently',async({page})=>{
+  await page.setViewportSize({width:390,height:520});
+  await page.goto('/en/shop');
+  await page.evaluate(()=>localStorage.setItem('rr-cart',JSON.stringify([{id:'signature',quantity:2},{id:'reserve',quantity:2},{id:'ritual',quantity:2}])));
+  await page.reload();
+  await page.evaluate(()=>window.scrollTo(0,500));
+  await page.getByRole('button',{name:/Bag/}).click();
+  const lockedAt=await page.evaluate(()=>window.scrollY);
+  await page.mouse.wheel(0,700);
+  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(lockedAt);
+  const list=page.locator('.bag-lines');
+  await list.hover();
+  await page.mouse.wheel(0,500);
+  await expect.poll(()=>list.evaluate(element=>element.scrollTop)).toBeGreaterThan(0);
+});
+
+test('wholesale enquiry confirms that demo submissions are not orders',async({page})=>{
+  await page.route('**/api/inquiry',route=>route.fulfill({
+    status:200,
+    contentType:'application/json',
+    body:JSON.stringify({message:'Demo only: validated locally; no order has been sent.'}),
+  }));
+  await page.goto('/en/wholesale');
+  await page.getByLabel('Full name').fill('Test Customer');
+  await page.getByLabel('Email').fill('test@example.com');
+  await page.getByLabel('Delivery country').fill('Germany');
+  await page.getByLabel('Business details and requested quantity').fill('Seeking a wholesale catalogue.');
+  await page.getByRole('button',{name:/Request order confirmation/}).click();
+  await expect(page.locator('form [role="status"]')).toHaveText('Demo only: validated locally; no order has been sent.');
+});
+
+test('network errors are reported accessibly on wholesale enquiries',async({page})=>{
+  await page.route('**/api/inquiry',route=>route.abort());
+  await page.goto('/en/wholesale');
+  await page.getByLabel('Full name').fill('Test Customer');
+  await page.getByLabel('Email').fill('test@example.com');
+  await page.getByLabel('Delivery country').fill('Germany');
+  await page.getByLabel('Business details and requested quantity').fill('Seeking a wholesale catalogue.');
+  await page.getByRole('button',{name:/Request order confirmation/}).click();
+  await expect(page.locator('form [role="status"]')).toHaveText('Connection failed. Please try again.');
+});

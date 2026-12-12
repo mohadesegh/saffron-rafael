@@ -1,0 +1,65 @@
+.hero-facts {
+  position: absolute;
+  z-index: 1;
+  top: 29%;
+  right: 7vw;
+  display: grid;
+  width: clamp(250px, 27vw, 350px);
+  gap: 10px;
+}
+
+.hero-fact {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid rgb(80 22 45 / 10%);
+  background: rgb(247 238 219 / 95%);
+  color: var(--wine);
+}
+
+.hero-fact-number {
+  color: #825a49;
+  font-size: 11px;
+}
+
+.hero-fact p {
+  margin: 0 0 3px;
+  color: #725750;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.hero-fact strong {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+@media (max-width: 760px) {
+  .hero-facts {
+    top: 13%;
+    right: 5vw;
+    width: min(52vw, 220px);
+    gap: 4px;
+  }
+
+  .hero-fact {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .hero-fact p {
+    margin-bottom: 2px;
+    font-size: 8px;
+  }
+
+  .hero-fact strong {
+    font-size: 12px;
+    line-height: 1.1;
+  }
+}

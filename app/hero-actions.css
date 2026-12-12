@@ -1,0 +1,11 @@
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.hero-actions .button,
+.hero-actions .text-link {
+  margin: 0;
+}
