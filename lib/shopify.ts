@@ -14,12 +14,11 @@ function config(){
 async function shopifyFetch<T>(query:string,variables:Record<string,unknown>={},buyerIp?:string,mutation=false):Promise<T>{
  const settings=config();
  if(!settings)throw new Error('Shopify is not configured.');
- const response=await fetch(`https://${settings.domain}/api/${apiVersion}/graphql.json`,{
-  method:'POST',
-  headers:{'content-type':'application/json','X-Shopify-Storefront-Access-Token':settings.token,...(buyerIp?{'Shopify-Storefront-Buyer-IP':buyerIp}:{})},
-  body:JSON.stringify({query,variables}),
-  ...(mutation?{cache:'no-store' as const}:{next:{revalidate:300}}),
- });
+ const endpoint=`https://${settings.domain}/api/${apiVersion}/graphql.json`;
+ const body=JSON.stringify({query,variables});
+ const request=(authenticated:boolean)=>fetch(endpoint,{method:'POST',headers:{'content-type':'application/json',...(authenticated?{'X-Shopify-Storefront-Access-Token':settings.token}:{}),...(buyerIp?{'Shopify-Storefront-Buyer-IP':buyerIp}:{})},body,...(mutation?{cache:'no-store' as const}:{next:{revalidate:300}})});
+ let response=await request(true);
+ if(response.status===401)response=await request(false);
  const result=await response.json() as GraphQlResponse<T>;
  if(!response.ok||result.errors?.length||!result.data)throw new Error(result.errors?.[0]?.message||`Shopify request failed (${response.status}).`);
  return result.data;
@@ -29,7 +28,7 @@ type ShopifyProductNode={handle:string;title:string;description:string;featuredI
 
 export const getCatalog=cache(async():Promise<Product[]>=>{
  if(!config())return sampleProducts;
- const data=await shopifyFetch<{products:{nodes:ShopifyProductNode[]}}>(`query Catalog { products(first: 50, sortKey: TITLE) { nodes { handle title description featuredImage { url altText } variants(first: 1) { nodes { id title availableForSale price { amount currencyCode } } } } } }`);
+ const data=await shopifyFetch<{products:{nodes:ShopifyProductNode[]}}>(`query Catalog { products(first: 20, sortKey: TITLE) { nodes { handle title description featuredImage { url altText } variants(first: 1) { nodes { id title availableForSale price { amount currencyCode } } } } } }`);
  return data.products.nodes.flatMap(product=>{
   const variant=product.variants.nodes[0];
   if(!variant)return [];
