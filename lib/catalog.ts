@@ -1,6 +1,10 @@
-export const products = [{id:'signature',name:'The Signature',weight:'2 g',price:2600},{id:'reserve',name:'The Reserve',weight:'5 g',price:5900},{id:'ritual',name:'The Ritual Box',weight:'Gift edition',price:8900}] as const;
-export type Product = (typeof products)[number];
-export const money=(cents:number,locale='en')=>new Intl.NumberFormat(locale,{style:'currency',currency:'EUR'}).format(cents/100);
+export type Product={id:string;name:string;weight:string;price:number;currency:string;variantId:string;availableForSale:boolean;image:string;description:string};
+export const products:Product[]=[
+ {id:'signature',name:'The Signature',weight:'2 g',price:2600,currency:'EUR',variantId:'',availableForSale:true,image:'/images/product.webp',description:'Sample product details pending merchant approval.'},
+ {id:'reserve',name:'The Reserve',weight:'5 g',price:5900,currency:'EUR',variantId:'',availableForSale:true,image:'/images/product.webp',description:'Sample product details pending merchant approval.'},
+ {id:'ritual',name:'The Ritual Box',weight:'Gift edition',price:8900,currency:'EUR',variantId:'',availableForSale:true,image:'/images/product.webp',description:'Sample product details pending merchant approval.'},
+];
+export const money=(cents:number,locale='en',currency='EUR')=>new Intl.NumberFormat(locale,{style:'currency',currency}).format(cents/100);
 export const locales=['en','tr','de','fr','it'] as const;
 export type Locale=(typeof locales)[number];
 export function isLocale(value:string):value is Locale{return locales.some(l=>l===value)}

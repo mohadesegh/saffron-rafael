@@ -1,11 +1,14 @@
+'use client';
 import Image from 'next/image';
 import Link from 'next/link';
 import {landingCopy} from '@/lib/landing-copy';
-import {money,products,type Locale} from '@/lib/catalog';
+import {money,type Locale} from '@/lib/catalog';
 import {Buy} from './commerce';
+import {useCart} from './cart';
 
 export function CollectionLineup({locale}:{locale:Locale}){
   const text=landingCopy[locale];
+  const {products}=useCart();
 
   return <section className="collection-lineup" aria-labelledby="collection-lineup-title">
     <header className="collection-lineup-heading">
@@ -38,7 +41,7 @@ export function CollectionLineup({locale}:{locale:Locale}){
               </Link>
               <p>{product.weight}</p>
             </div>
-            <strong>{money(product.price,locale)}</strong>
+            <strong>{money(product.price,locale,product.currency)}</strong>
             <div className="collection-product-action">
               <Buy product={product} locale={locale}/>
             </div>
