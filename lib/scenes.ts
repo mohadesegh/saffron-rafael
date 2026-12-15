@@ -19,6 +19,7 @@ export const videoSources:Record<string,string>={
 	'05-persian-fields':'/media/videos/05-persian-fields.mp4',
 	'06-hand-harvest':'/media/videos/06-hand-harvest.mp4',
 	'07-three-threads':'/media/videos/07-three-threads.mp4',
+	'08-drying':'/media/videos/08-drying.mp4',
 	'10-liquid-gold':'/media/videos/10-liquid-gold.mp4',
 	'11-culinary-ritual':'/media/videos/11-culinary-ritual.mp4',
 };
