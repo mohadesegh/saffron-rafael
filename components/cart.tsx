@@ -3,7 +3,7 @@ import {createContext,useCallback,useContext,useEffect,useMemo,useRef,useState,u
 import Image from 'next/image';
 import Link from 'next/link';
 import {IconButton} from '@mui/material';
-import {Icon} from '@iconify/react';
+import {Icon} from './icon';
 import {copy,money,type Locale,type Product} from '@/lib/catalog';
 
 export type Line={id:string;quantity:number};

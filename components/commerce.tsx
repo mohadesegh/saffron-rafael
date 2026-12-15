@@ -5,7 +5,7 @@ import Image from 'next/image';
 import {copy,money,type Locale,type Product} from '@/lib/catalog';
 import {useCart} from './cart';
 import {Button} from '@mui/material';
-import {Icon} from '@iconify/react';
+import {Icon} from './icon';
 
 export function Buy({product,locale}:{product:Product;locale:Locale}){const {add}=useCart();return <Button className="button add-to-bag" disabled={!product.availableForSale} onClick={()=>add(product.id)} endIcon={<Icon icon="solar:bag-4-bold-duotone"/>}>{product.availableForSale?copy[locale].add:'Sold out'}</Button>}
 

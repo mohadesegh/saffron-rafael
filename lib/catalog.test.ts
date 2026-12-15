@@ -2,8 +2,8 @@ import {describe,expect,it} from 'vitest';
 import {isLocale,locales,money} from './catalog';
 
 describe('catalog locale helpers',()=>{
-  it('supports the five storefront locales',()=>{
-    expect(locales).toEqual(['en','tr','de','fr','it']);
+  it('supports the seven storefront locales',()=>{
+    expect(locales).toEqual(['en','tr','de','fr','it','ru','zh']);
     for(const locale of locales)expect(isLocale(locale)).toBe(true);
     expect(isLocale('fa')).toBe(false);
   });

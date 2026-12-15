@@ -1,0 +1,21 @@
+:root{
+ --wine:#50162d;
+ --ink:#170a10;
+ --paper:#f7eedb;
+ --gold:#dfbd77;
+ --violet:#6f355f;
+ --font-display:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+ --font-body:Georgia,'Times New Roman',serif;
+ --font-ui:Inter,Arial,sans-serif;
+}
+html{background:var(--ink);color:var(--paper);scroll-padding-top:92px}
+body{margin:0;font-family:var(--font-ui);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--font-display);font-weight:400;letter-spacing:-.035em}
+p{max-width:72ch}
+button,select,input,textarea{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.eyebrow{font-family:var(--font-ui);text-transform:none}
+.button{font-family:var(--font-ui)}
+.skip{z-index:120}
+@media(max-width:760px){html{scroll-padding-top:76px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

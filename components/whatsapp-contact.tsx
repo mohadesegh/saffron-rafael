@@ -1,6 +1,6 @@
 'use client';
 
-import {Icon} from '@iconify/react';
+import {Icon} from './icon';
 import type {Locale} from '@/lib/catalog';
 
 const labels:Record<Locale,string>={
@@ -9,6 +9,8 @@ const labels:Record<Locale,string>={
  de:'Per WhatsApp schreiben',
  fr:'\u00c9crivez-nous sur WhatsApp',
  it:'Scrivici su WhatsApp',
+ ru:'Напишите нам в WhatsApp',
+ zh:'通过 WhatsApp 联系我们',
 };
 
 const messages:Record<Locale,string>={
@@ -17,6 +19,8 @@ const messages:Record<Locale,string>={
  de:'Hallo REZARAFAEL, ich m\u00f6chte mehr \u00fcber Ihren hochwertigen persischen Safran erfahren.',
  fr:'Bonjour REZARAFAEL, je souhaite en savoir plus sur votre safran persan haut de gamme.',
  it:'Buongiorno REZARAFAEL, vorrei saperne di pi\u00f9 sul vostro pregiato zafferano persiano.',
+ ru:'Здравствуйте, REZARAFAEL! Я хотел(а) бы узнать больше о вашем премиальном персидском шафране.',
+ zh:'您好，REZARAFAEL！我想进一步了解贵品牌的优质波斯藏红花。',
 };
 
 export function WhatsAppContact({locale,number}:{locale:Locale;number:string}){

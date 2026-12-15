@@ -30,7 +30,7 @@ export const getCatalog=cache(async():Promise<Product[]>=>{
  if(!config())return sampleProducts;
  try{
   const data=await shopifyFetch<{products:{nodes:ShopifyProductNode[]}}>(`query Catalog { products(first: 20, sortKey: TITLE) { nodes { handle title description featuredImage { url altText } variants(first: 1) { nodes { id title availableForSale price { amount currencyCode } } } } } }`);
-  return data.products.nodes.flatMap(product=>{const variant=product.variants.nodes[0];if(!variant)return [];return [{id:product.handle,name:product.title,weight:variant.title==='Default Title'?'':variant.title,price:Math.round(Number(variant.price.amount)*100),currency:variant.price.currencyCode,variantId:variant.id,availableForSale:variant.availableForSale,image:product.featuredImage?.url||'/images/product.webp',description:product.description}]});
+  return data.products.nodes.flatMap(product=>{const variant=product.variants.nodes[0];if(!variant)return [];return [{id:product.handle,name:product.title,weight:variant.title==='Default Title'?'':variant.title,price:Math.round(Number(variant.price.amount)*100),currency:variant.price.currencyCode,variantId:variant.id,availableForSale:variant.availableForSale,image:product.featuredImage?.url||'/images/saffron-vial-editorial.png',description:product.description}]});
  }catch(error){
   console.error('Shopify catalog unavailable; using the non-commerce sample catalog.',error instanceof Error?error.message:'Unknown error');
   return sampleProducts.map(product=>({...product,availableForSale:false}));

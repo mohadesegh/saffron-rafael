@@ -1,7 +1,7 @@
 'use client';
 import {useState} from 'react';
 import {Button,FormControlLabel,Switch,TextField} from '@mui/material';
-import {Icon} from '@iconify/react';
+import {Icon} from '@/components/icon';
 import type {SiteContent} from '@/lib/site-content';
 type Block=SiteContent['hero'];
 const fieldStyle={"& .MuiOutlinedInput-root":{"& fieldset":{borderColor:'#c8baa1'},"&:hover fieldset":{borderColor:'#8b6d3b'},"&.Mui-focused fieldset":{borderColor:'#50162d'}},"& .MuiInputLabel-root.Mui-focused":{color:'#50162d'}};

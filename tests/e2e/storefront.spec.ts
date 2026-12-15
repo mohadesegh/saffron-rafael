@@ -51,6 +51,18 @@ test('mobile home remains readable without horizontal overflow',async({page})=>{
   expect(widths.content).toBeLessThanOrEqual(widths.viewport);
 });
 
+test('mobile navigation exposes an accessible disclosure menu',async({page})=>{
+  await page.setViewportSize({width:320,height:720});
+  await page.goto('/en');
+  const trigger=page.getByRole('button',{name:'Open navigation'});
+  await expect(trigger).toHaveAttribute('aria-expanded','false');
+  await trigger.click();
+  await expect(page.getByRole('button',{name:'Close navigation'})).toHaveAttribute('aria-expanded','true');
+  const navigation=page.getByRole('navigation',{name:'Main navigation'});
+  await expect(navigation).toBeVisible();
+  await expect(navigation.getByRole('link',{name:'Collection',exact:true})).toBeVisible();
+});
+
 test('mobile hero facts and navigation stay clear of hero copy',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:390,height:844});
@@ -58,18 +70,19 @@ test('mobile hero facts and navigation stay clear of hero copy',async({page})=>{
   const layout=await page.evaluate(()=>{
     const header=document.querySelector('.header-inner')?.getBoundingClientRect();
     const facts=document.querySelector('.hero-facts')?.getBoundingClientRect();
-    const copy=document.querySelector('.hero-copy .eyebrow')?.getBoundingClientRect();
+    const copy=document.querySelector('.hero-copy')?.getBoundingClientRect();
     return {
       viewport:document.documentElement.clientWidth,
       pageWidth:document.documentElement.scrollWidth,
       headerWidth:header?.width??0,
       factsBottom:facts?.bottom??0,
-      copyTop:copy?.top??0,
+      copyBottom:copy?.bottom??0,
     };
   });
   expect(layout.pageWidth).toBeLessThanOrEqual(layout.viewport);
   expect(layout.headerWidth).toBeGreaterThan(layout.viewport-40);
-  expect(layout.factsBottom).toBeLessThanOrEqual(layout.copyTop);
+  const factsTop=await page.locator('.hero-facts').evaluate(element=>element.getBoundingClientRect().top);
+  expect(factsTop).toBeGreaterThanOrEqual(layout.copyBottom);
 });
 
 test('hero action groups keep links separated on mobile',async({page})=>{
@@ -83,13 +96,15 @@ test('hero action groups keep links separated on mobile',async({page})=>{
   const groups=await page.locator('.hero-actions').evaluateAll(elements=>
     elements.map(group=>[...group.children].map(element=>{
       const rect=element.getBoundingClientRect();
-      return {top:rect.top,bottom:rect.bottom};
+      return {top:rect.top,right:rect.right,bottom:rect.bottom,left:rect.left};
     })),
   );
   expect(groups).toHaveLength(2);
   for(const boxes of groups){
     expect(boxes).toHaveLength(2);
-    expect(boxes[1].top).toBeGreaterThanOrEqual(boxes[0].bottom);
+    const separatedVertically=boxes[1].top>=boxes[0].bottom||boxes[0].top>=boxes[1].bottom;
+    const separatedHorizontally=boxes[1].left>=boxes[0].right||boxes[0].left>=boxes[1].right;
+    expect(separatedVertically||separatedHorizontally).toBe(true);
   }
 });
 
@@ -97,10 +112,10 @@ test('reduced motion keeps the story available without autoplay',async({page})=>
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/en');
   await expect(page.getByRole('heading',{level:1})).toBeVisible();
-  const isPaused=await page.locator('.hero video').evaluate(element=>
-    element instanceof HTMLVideoElement?element.paused:true,
+  const playingVideos=await page.locator('video').evaluateAll(elements=>
+    elements.filter(element=>element instanceof HTMLVideoElement&&!element.paused).length,
   );
-  expect(isPaused).toBe(true);
+  expect(playingVideos).toBe(0);
 });
 
 test('missing scene videos leave the poster visible',async({page})=>{
