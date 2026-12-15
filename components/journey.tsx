@@ -10,8 +10,9 @@ import {Icon} from './icon';
 import {journeyCopy} from '@/lib/journey-copy';
 
 function Film({poster,source,priority=false}:{poster:string;source:string;priority?:boolean}){
+  const eager=priority||!source;
   return <div className="film" data-film>
-    <Image src={poster} alt="" fill sizes="100vw" priority={priority} quality={92} className="poster"/>
+    <Image src={poster} alt="" fill sizes="100vw" priority={eager} quality={92} className="poster"/>
     {source&&<video data-src={source} poster={poster} muted playsInline loop preload="none" className="video" aria-hidden="true">Your browser does not support background video.</video>}
   </div>;
 }
