@@ -19,3 +19,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .skip{z-index:120}
 @media(max-width:760px){html{scroll-padding-top:76px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.film .poster{z-index:0}
+.film .video{z-index:1}
