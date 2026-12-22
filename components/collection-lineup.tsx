@@ -21,7 +21,7 @@ export function CollectionLineup({locale}:{locale:Locale}){
     <div className="collection-lineup-layout">
       <figure className="collection-reference">
         <div className="collection-reference-image">
-          <Image src="/images/saffron-vial-editorial.png" alt={text.collectionPhotoAlt} fill sizes="(max-width: 760px) 100vw, 86vw"/>
+          <Image src="/media/images/WhatsApp%20Image%202026-12-22%20at%2012.54.38%20(4).jpeg" alt={text.collectionPhotoAlt} fill sizes="100vw"/>
         </div>
       </figure>
       <div className="collection-products">

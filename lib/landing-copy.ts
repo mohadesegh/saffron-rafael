@@ -28,6 +28,22 @@ export const landingCopy:Record<Locale,{
       {label:'THE JOURNEY',value:'From soil to gold'},
     ],
   },
+  es:{
+    originEyebrow:'EL CROCUS DEL AZAFRÁN / 01',
+    originTitle:'Una flor. Tres hebras carmesí.',
+    originBody:'Toda historia del azafrán comienza con un crocus violeta. En su corazón, tres estigmas carmesí marcan el inicio de un viaje extraordinario.',
+    originLink:'Seguir el viaje',
+    collectionEyebrow:'UN ADELANTO DE LA COLECCIÓN',
+    collectionTitle:'Tres expresiones. Un solo origen.',
+    collectionBody:'Descubre tres expresiones del azafrán persa mientras se prepara el catálogo definitivo aprobado por el comerciante.',
+    collectionPhotoAlt:'Hebras de azafrán carmesí en un vial de vidrio sobre satén morado, junto a un crocus violeta.',
+    collectionDisclaimer:'Nombres, pesos y precios provisionales. El catálogo definitivo está pendiente de aprobación.',
+    heroFacts:[
+      {label:'LA FLOR',value:'Un crocus violeta'},
+      {label:'LAS HEBRAS',value:'Tres estigmas carmesí'},
+      {label:'EL VIAJE',value:'De la tierra al oro'},
+    ],
+  },
   tr:{
     originEyebrow:'SAFRAN ÇİĞDEMİ / 01',
     originTitle:'Bir çiçek. Üç kızıl tel.',

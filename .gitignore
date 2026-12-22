@@ -8,3 +8,5 @@ test-results
 clean/
 public/videos/
 .vercel
+
+.env*

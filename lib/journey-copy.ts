@@ -4,6 +4,21 @@ type SceneText={eyebrow:string;title:string;body:string};
 type JourneyText={heroEyebrow:string;journeyLink:string;fromCorm:string;toTable:string;chapter:string;finaleEyebrow:string;finaleTitle:string;scenes:SceneText[]};
 
 export const journeyCopy:Partial<Record<Locale,JourneyText>>={
+ es:{
+  heroEyebrow:'AZAFRÁN PERSA / NACIDO DE LA NATURALEZA',journeyLink:'Descubrir el viaje',fromCorm:'Desde el cormo',toTable:'Hasta la mesa',chapter:'Capítulo',finaleEyebrow:'LA COLECCIÓN',finaleTitle:'Lleva el oro a tu mesa.',
+  scenes:[
+   {eyebrow:'01 / El comienzo',title:'Vida bajo la tierra.',body:'Un cormo discreto guarda la promesa de una floración extraordinaria.'},
+   {eyebrow:'02 / Crecimiento',title:'La naturaleza despierta.',body:'Hojas delicadas atraviesan la tierra.'},
+   {eyebrow:'03 / Floración',title:'Una flor de belleza singular.',body:'Seis pétalos violetas revelan tres preciados estigmas carmesí.'},
+   {eyebrow:'04 / Origen',title:'Nacido en Persia.',body:'Un paisaje de otoño marcado por el ritmo de la naturaleza.'},
+   {eyebrow:'05 / Cosecha',title:'Recolectado a mano.',body:'Una cosecha delicada, flor a flor.'},
+   {eyebrow:'06 / Hebras',title:'Tres hebras preciosas.',body:'Los estigmas carmesí se separan cuidadosamente uno a uno.'},
+   {eyebrow:'07 / Secado',title:'Donde el aroma se intensifica.',body:'Un secado cuidadoso preserva el carácter del azafrán.'},
+   {eyebrow:'08 / Presentación',title:'Un tesoro se revela.',body:'La artesanía persa se une a un refinado ritual de obsequio.'},
+   {eyebrow:'09 / Infusión',title:'Y entonces, oro.',body:'En agua templada, las hebras carmesí liberan su color dorado.'},
+   {eyebrow:'10 / Ritual',title:'Un toque de Persia.',body:'Lleva color y aroma a la mesa.'},
+  ],
+ },
  de:{
   heroEyebrow:'PERSISCHER SAFRAN / AUS DER NATUR',journeyLink:'Die Reise entdecken',fromCorm:'Von der Knolle',toTable:'Bis zum Tisch',chapter:'Kapitel',finaleEyebrow:'DIE KOLLEKTION',finaleTitle:'Bringen Sie Gold auf Ihren Tisch.',
   scenes:[

@@ -2,6 +2,7 @@ import {expect,test} from '@playwright/test';
 
 const localizedHeadings=[
   ['en','From soil to gold.','One flower. Three crimson threads.','Three expressions. One origin.'],
+  ['es','De la tierra al oro.','Una flor. Tres hebras carmesí.','Tres expresiones. Un solo origen.'],
   ['tr','Topraktan altına.','Bir çiçek. Üç kızıl tel.','Üç sunum. Tek köken.'],
   ['de','Von der Erde zum Gold.','Eine Blüte. Drei karmesinrote Fäden.','Drei Ausführungen. Ein Ursprung.'],
   ['fr','De la terre à l’or.','Une fleur. Trois filaments cramoisis.','Trois présentations. Une origine.'],

@@ -5,7 +5,7 @@
 .collection-lineup-intro{max-width:39ch;margin:0 0 7px;color:rgb(247 238 219 / 72%);font-family:var(--font-body);font-size:clamp(16px,1.2vw,18px);line-height:1.72}
 .collection-lineup-layout{display:grid;gap:0}
 .collection-reference{position:relative;margin:0}
-.collection-reference-image{position:relative;overflow:hidden;aspect-ratio:16/7;background:#3a1023}
+.collection-reference-image{position:relative;overflow:hidden;aspect-ratio:16/8;background:#3a1023}
 .collection-reference-image:after{position:absolute;inset:0;background:linear-gradient(90deg,rgb(23 10 16 / 22%),transparent 35%,transparent 70%,rgb(23 10 16 / 18%));content:'';pointer-events:none}
 .collection-reference-image img{object-fit:cover;object-position:center}
 .collection-products{position:relative}

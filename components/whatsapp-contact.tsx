@@ -5,6 +5,7 @@ import type {Locale} from '@/lib/catalog';
 
 const labels:Record<Locale,string>={
  en:'Message us on WhatsApp',
+ es:'Escríbenos por WhatsApp',
  tr:'WhatsApp\u2019tan yaz\u0131n',
  de:'Per WhatsApp schreiben',
  fr:'\u00c9crivez-nous sur WhatsApp',
@@ -15,6 +16,7 @@ const labels:Record<Locale,string>={
 
 const messages:Record<Locale,string>={
  en:'Hello REZARAFAEL, I would like to learn more about your premium Persian saffron.',
+ es:'Hola REZARAFAEL, me gustaría saber más sobre su azafrán persa prémium.',
  tr:'Merhaba REZARAFAEL, premium \u0130ran safran\u0131n\u0131z hakk\u0131nda daha fazla bilgi almak istiyorum.',
  de:'Hallo REZARAFAEL, ich m\u00f6chte mehr \u00fcber Ihren hochwertigen persischen Safran erfahren.',
  fr:'Bonjour REZARAFAEL, je souhaite en savoir plus sur votre safran persan haut de gamme.',
