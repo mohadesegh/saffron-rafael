@@ -1,5 +1,11 @@
 const mediaRoot='/media/images';
 
+export const collectionProductPrimaryImages=[
+  '/images/saffron-1g-package.png',
+  '/images/saffron-2g-package.png',
+  '/images/saffron-3g-package.png',
+] as const;
+
 export const productMedia=[
   `${mediaRoot}/WhatsApp%20Image%202026-12-22%20at%2012.49.18.jpeg`,
   `${mediaRoot}/04fd87ef-aa71-44da-ac2e-b2beeb03ad9a.jpg`,
@@ -20,13 +26,14 @@ export const productMedia=[
   `${mediaRoot}/WhatsApp%20Image%202026-12-22%20at%2012.54.38%20(2).jpeg`,
   `${mediaRoot}/WhatsApp%20Image%202026-12-22%20at%2012.54.38%20(3).jpeg`,
   `${mediaRoot}/WhatsApp%20Image%202026-12-22%20at%2012.54.38%20(4).jpeg`,
+  ...collectionProductPrimaryImages,
 ] as const;
 
-export const journeyMedia={
-  hero:productMedia[0],
-  scenes:productMedia.slice(1,11),
-  finale:productMedia[11],
-} as const;
-
-export const productGallery=productMedia.slice(12);
-export const primaryProductImage=productMedia[14];
+export const collectionProductImageSets=[
+  [collectionProductPrimaryImages[0],...productMedia.slice(2,5)],
+  [collectionProductPrimaryImages[1],...productMedia.slice(6,9)],
+  [collectionProductPrimaryImages[2],...productMedia.slice(10,12),productMedia[17]],
+] as const;
+export const collectionLineupImage=productMedia[14];
+export const originNoteImage=productMedia[0];
+export const collectionFinaleImage=productMedia[18];

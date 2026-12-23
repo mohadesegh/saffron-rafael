@@ -9,9 +9,10 @@ import {JourneyMotion} from './journey-motion';
 import {Icon} from './icon';
 import {journeyCopy} from '@/lib/journey-copy';
 
-function Film({poster,priority=false}:{poster:string;priority?:boolean}){
+function Film({poster,source,priority=false}:{poster:string;source:string;priority?:boolean}){
   return <div className="film" data-film>
     <Image src={poster} alt="" fill sizes="100vw" priority={priority} quality={92} className="poster"/>
+    {source&&<video data-src={source} poster={poster} muted playsInline loop preload="none" className="video" aria-hidden="true">Your browser does not support background video.</video>}
   </div>;
 }
 
@@ -26,7 +27,7 @@ export function Journey({locale,content}:{locale:Locale;content:SiteContent}){
     <JourneyMotion/>
     <div className="progress"/>
     <section className="hero home-hero">
-      <Film poster={content.hero.media.poster} priority/>
+      <Film poster={content.hero.media.poster} source="" priority/>
       <div className="hero-copy">
         <p className="eyebrow">{localized?.heroEyebrow??content.hero.eyebrow}</p>
         <h1>{heroTitle}</h1>
@@ -43,7 +44,7 @@ export function Journey({locale,content}:{locale:Locale;content:SiteContent}){
     <div id="journey" className="journey-sequence" tabIndex={-1}>
       {content.scenes.map((scene,i)=>{const text=localized?.scenes[i]??scene;return <section className={`chapter ${i%2?'alternate':''} ${i===8||i===9?'gold':''}`} data-chapter={String(i+1).padStart(2,'0')} key={scene.id}>
         <div className="sticky-scene">
-          <Film poster={scene.media.poster}/>
+          <Film poster={scene.media.poster} source={scene.media.video}/>
           <div className="chapter-frame" aria-hidden="true"/>
           <div className="chapter-copy">
             <p className="eyebrow reveal">{text.eyebrow}</p>
@@ -56,7 +57,7 @@ export function Journey({locale,content}:{locale:Locale;content:SiteContent}){
       </section>})}
     </div>
     <section className="hero finale">
-      <Film poster={content.finale.media.poster}/>
+      <Film poster={content.finale.media.poster} source={content.finale.media.video}/>
       <div className="hero-copy">
         <p className="eyebrow">{localized?.finaleEyebrow??content.finale.eyebrow}</p>
         <h2>{localized?.finaleTitle??content.finale.title}</h2>

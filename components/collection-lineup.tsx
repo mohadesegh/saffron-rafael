@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {landingCopy} from '@/lib/landing-copy';
 import {money,type Locale} from '@/lib/catalog';
+import {collectionLineupImage} from '@/lib/product-media';
 import {Buy} from './commerce';
 import {useCart} from './cart';
 
@@ -19,10 +20,8 @@ export function CollectionLineup({locale}:{locale:Locale}){
       <p className="collection-lineup-intro">{text.collectionBody}</p>
     </header>
     <div className="collection-lineup-layout">
-      <figure className="collection-reference">
-        <div className="collection-reference-image">
-          <Image src="/media/images/WhatsApp%20Image%202026-12-22%20at%2012.54.38%20(4).jpeg" alt={text.collectionPhotoAlt} fill sizes="100vw"/>
-        </div>
+      <figure className="collection-lineup-photo">
+        <Image src={collectionLineupImage} alt={text.collectionPhotoAlt} fill sizes="(max-width: 760px) 86vw, 84vw"/>
       </figure>
       <div className="collection-products">
         <ol>

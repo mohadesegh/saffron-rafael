@@ -1,10 +1,13 @@
 import 'server-only';
 import {cache} from 'react';
-import {products as sampleProducts,type Locale,type Product} from './catalog';
+import {convertPrice,currencyByLocale,products as sampleProducts,type Locale,type Product} from './catalog';
+import {localizeProductName} from './commerce-copy';
 import {getSiteContent} from './site-content';
+import {z} from 'zod';
 
 const apiVersion='2026-10';
 type GraphQlResponse<T>={data?:T;errors?:Array<{message:string}>};
+const exchangeRatesSchema=z.object({result:z.literal('success'),base_code:z.literal('EUR'),rates:z.record(z.string(),z.number().positive())});
 
 function config(){
  const domain=process.env.SHOPIFY_STORE_DOMAIN?.trim().replace(/^https?:\/\//,'').replace(/\/$/,'');
@@ -29,17 +32,39 @@ type ShopifyProductNode={handle:string;title:string;description:string;featuredI
 
 const shopifyLanguage:Record<Locale,string>={en:'EN',es:'ES',tr:'TR',de:'DE',fr:'FR',it:'IT',ru:'RU',zh:'ZH_CN'};
 
+export async function localizePrices(products:Product[],locale:Locale):Promise<Product[]>{
+ const targetCurrency=currencyByLocale[locale];
+ if(products.every(product=>product.currency===targetCurrency))return products;
+ try{
+  const response=await fetch('https://open.er-api.com/v6/latest/EUR',{next:{revalidate:86400}});
+  if(!response.ok)throw new Error(`Exchange-rate request failed (${response.status}).`);
+  const rates=exchangeRatesSchema.parse(await response.json()).rates;
+  const targetRate=rates[targetCurrency];
+  if(!targetRate)throw new Error(`Exchange rate for ${targetCurrency} is unavailable.`);
+  return products.map(product=>{
+   return {...product,price:convertPrice(product.price,product.currency,targetCurrency,rates),currency:targetCurrency};
+  });
+ }catch(error){
+  console.error('Could not convert catalog prices; displaying their source currencies.',error instanceof Error?error.message:'Unknown error');
+  return products;
+ }
+}
+
 export const getCatalog=cache(async(locale:Locale='en'):Promise<Product[]>=>{
  const managedProducts=(await getSiteContent()).products;
- if(managedProducts.length)return managedProducts;
- if(!config())return sampleProducts;
- try{
-  const data=await shopifyFetch<{products:{nodes:ShopifyProductNode[]}}>(`query Catalog($language: LanguageCode) @inContext(language: $language) { products(first: 20, sortKey: TITLE) { nodes { handle title description featuredImage { url altText } variants(first: 1) { nodes { id title availableForSale price { amount currencyCode } } } } } }`,{language:shopifyLanguage[locale]});
-  return data.products.nodes.flatMap(product=>{const variant=product.variants.nodes[0];if(!variant||!/(^|\D)2\s*(g|gr|gram)(\D|$)/i.test(`${product.title} ${variant.title}`))return [];return [{id:product.handle,name:product.title,weight:'2 g',price:Math.round(Number(variant.price.amount)*100),currency:variant.price.currencyCode,variantId:variant.id,availableForSale:variant.availableForSale,image:'/media/images/WhatsApp%20Image%202026-12-22%20at%2012.54.38.jpeg',description:product.description}]});
- }catch(error){
-  console.error('Shopify catalog unavailable; using the non-commerce sample catalog.',error instanceof Error?error.message:'Unknown error');
-  return sampleProducts.map(product=>({...product,availableForSale:false}));
+ let catalog:Product[];
+ if(managedProducts.length)catalog=managedProducts;
+ else if(!config())catalog=sampleProducts;
+ else{
+  try{
+   const data=await shopifyFetch<{products:{nodes:ShopifyProductNode[]}}>(`query Catalog($language: LanguageCode) @inContext(language: $language) { products(first: 20, sortKey: TITLE) { nodes { handle title description featuredImage { url altText } variants(first: 1) { nodes { id title availableForSale price { amount currencyCode } } } } } }`,{language:shopifyLanguage[locale]});
+   catalog=data.products.nodes.flatMap(product=>{const variant=product.variants.nodes[0];if(!variant||!/(^|\D)2\s*(g|gr|gram)(\D|$)/i.test(`${product.title} ${variant.title}`))return [];return [{id:product.handle,name:product.title,weight:'2 g',price:Math.round(Number(variant.price.amount)*100),currency:variant.price.currencyCode,variantId:variant.id,availableForSale:variant.availableForSale,image:'/images/saffron-vial-editorial.png',description:product.description}]});
+  }catch(error){
+   console.error('Shopify catalog unavailable; using the non-commerce sample catalog.',error instanceof Error?error.message:'Unknown error');
+   catalog=sampleProducts.map(product=>({...product,availableForSale:false}));
+  }
  }
+ return (await localizePrices(catalog,locale)).map(product=>({...product,name:localizeProductName(product.name,locale)}));
 });
 
 export async function createCheckout(lines:Array<{id:string;quantity:number}>,locale:Locale,buyerIp?:string){

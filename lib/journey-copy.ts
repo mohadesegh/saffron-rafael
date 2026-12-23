@@ -19,6 +19,21 @@ export const journeyCopy:Partial<Record<Locale,JourneyText>>={
    {eyebrow:'10 / Ritual',title:'Un toque de Persia.',body:'Lleva color y aroma a la mesa.'},
   ],
  },
+ tr:{
+  heroEyebrow:'İRAN SAFRANI / DOĞADAN GELEN',journeyLink:'Yolculuğu keşfet',fromCorm:'Soğanından',toTable:'Sofraya',chapter:'Bölüm',finaleEyebrow:'KOLEKSİYON',finaleTitle:'Pers altınını sofranıza taşıyın.',
+  scenes:[
+   {eyebrow:'01 / Başlangıç',title:'Toprağın altındaki yaşam.',body:'Bir safran soğanı, olağanüstü bir çiçeklenmenin umudunu taşır.'},
+   {eyebrow:'02 / Büyüme',title:'Doğa uyanıyor.',body:'İnce yapraklar toprağın içinden yükselir.'},
+   {eyebrow:'03 / Çiçeklenme',title:'Eşsiz güzellikte bir çiçek.',body:'Altı mor taç yaprak, üç değerli kızıl tepeciği ortaya çıkarır.'},
+   {eyebrow:'04 / Köken',title:'Pers topraklarında doğdu.',body:'Sonbahar manzarası, doğanın ritmiyle şekillenir.'},
+   {eyebrow:'05 / Hasat',title:'Elle toplanır.',body:'Her çiçek tek tek, özenle hasat edilir.'},
+   {eyebrow:'06 / Teller',title:'Üç değerli tel.',body:'Kızıl tepecikler özenle birbirinden ayrılır.'},
+   {eyebrow:'07 / Kurutma',title:'Aroma burada derinleşir.',body:'Özenli kurutma safranın karakterini korur.'},
+   {eyebrow:'08 / Sunum',title:'Bir hazine ortaya çıkıyor.',body:'Pers işçiliği, incelikli bir hediye ritüeliyle buluşuyor.'},
+   {eyebrow:'09 / Demleme',title:'Ve sonra, altın.',body:'Kızıl teller sıcak suda altın rengini bırakır.'},
+   {eyebrow:'10 / Ritüel',title:'Pers dokunuşu.',body:'Sofranıza renk ve aroma katın.'},
+  ],
+ },
  de:{
   heroEyebrow:'PERSISCHER SAFRAN / AUS DER NATUR',journeyLink:'Die Reise entdecken',fromCorm:'Von der Knolle',toTable:'Bis zum Tisch',chapter:'Kapitel',finaleEyebrow:'DIE KOLLEKTION',finaleTitle:'Bringen Sie Gold auf Ihren Tisch.',
   scenes:[
@@ -32,6 +47,36 @@ export const journeyCopy:Partial<Record<Locale,JourneyText>>={
    {eyebrow:'08 / Präsentation',title:'Ein Schatz offenbart sich.',body:'Persische Kunstfertigkeit trifft auf ein erlesenes Geschenkritual.'},
    {eyebrow:'09 / Aufguss',title:'Und dann: Gold.',body:'In warmem Wasser entfalten die karmesinroten Fäden ihre goldene Farbe.'},
    {eyebrow:'10 / Ritual',title:'Ein Hauch von Persien.',body:'Bringen Sie Farbe und Aroma auf den Tisch.'},
+  ],
+ },
+ fr:{
+  heroEyebrow:'SAFRAN PERSAN / ISSU DE LA NATURE',journeyLink:'Découvrir le voyage',fromCorm:'Du bulbe',toTable:'À la table',chapter:'Chapitre',finaleEyebrow:'LA COLLECTION',finaleTitle:'Invitez l’or à votre table.',
+  scenes:[
+   {eyebrow:'01 / Le début',title:'La vie sous la terre.',body:'Un bulbe humble porte la promesse d’une floraison extraordinaire.'},
+   {eyebrow:'02 / Croissance',title:'La nature s’éveille.',body:'De fines feuilles émergent de la terre.'},
+   {eyebrow:'03 / Floraison',title:'Une fleur d’une rare beauté.',body:'Six tépales violets révèlent trois précieux stigmates cramoisis.'},
+   {eyebrow:'04 / Origine',title:'Né en Perse.',body:'Un paysage d’automne façonné par le rythme de la nature.'},
+   {eyebrow:'05 / Récolte',title:'Récolté à la main.',body:'Une récolte délicate, une fleur à la fois.'},
+   {eyebrow:'06 / Filaments',title:'Trois filaments précieux.',body:'Les stigmates cramoisis sont soigneusement séparés.'},
+   {eyebrow:'07 / Séchage',title:'Là où l’arôme s’intensifie.',body:'Un séchage maîtrisé préserve le caractère du safran.'},
+   {eyebrow:'08 / Présentation',title:'Un trésor se dévoile.',body:'L’art persan rencontre un rituel du cadeau tout en finesse.'},
+   {eyebrow:'09 / Infusion',title:'Et puis, l’or.',body:'Dans l’eau chaude, les filaments cramoisis libèrent leur couleur dorée.'},
+   {eyebrow:'10 / Rituel',title:'Une touche de Perse.',body:'Apportez couleur et parfum à votre table.'},
+  ],
+ },
+ it:{
+  heroEyebrow:'ZAFFERANO PERSIANO / NATO DALLA NATURA',journeyLink:'Scopri il viaggio',fromCorm:'Dal bulbo',toTable:'Alla tavola',chapter:'Capitolo',finaleEyebrow:'LA COLLEZIONE',finaleTitle:'Porta l’oro persiano sulla tua tavola.',
+  scenes:[
+   {eyebrow:'01 / L’inizio',title:'La vita sotto terra.',body:'Un umile bulbo custodisce la promessa di una fioritura straordinaria.'},
+   {eyebrow:'02 / Crescita',title:'La natura si risveglia.',body:'Foglie sottili emergono dalla terra.'},
+   {eyebrow:'03 / Fioritura',title:'Un fiore di rara bellezza.',body:'Sei tepali viola rivelano tre preziosi stimmi cremisi.'},
+   {eyebrow:'04 / Origine',title:'Nato in Persia.',body:'Un paesaggio autunnale plasmato dal ritmo della natura.'},
+   {eyebrow:'05 / Raccolta',title:'Raccolto a mano.',body:'Un raccolto delicato, un fiore alla volta.'},
+   {eyebrow:'06 / Fili',title:'Tre fili preziosi.',body:'Gli stimmi cremisi vengono separati con cura.'},
+   {eyebrow:'07 / Essiccazione',title:'Dove l’aroma si intensifica.',body:'Un’essiccazione attenta preserva il carattere dello zafferano.'},
+   {eyebrow:'08 / Presentazione',title:'Un tesoro si rivela.',body:'L’arte persiana incontra un raffinato rituale del dono.'},
+   {eyebrow:'09 / Infusione',title:'E poi, oro.',body:'In acqua calda, i fili cremisi sprigionano il loro colore dorato.'},
+   {eyebrow:'10 / Rituale',title:'Un tocco di Persia.',body:'Porta colore e aroma sulla tua tavola.'},
   ],
  },
  ru:{
